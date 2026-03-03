@@ -1,16 +1,16 @@
-const express = require('express');
-const router = express.Router();
-const {produtoController} = require("../controllers/produtosController");
-//export { produtosRoutes };
+import produtoController from "../controllers/produtosController.js";
+import categoriaController from "../controllers/categoriaController.js";
+//import uploadImage from "../middlewares/uploadImage.middleware.js";
+import { Router } from "express";
 
-router.get('/', (req, res) => {
-  res.send('Rota de produtos funcionando');
-});
+const routes = Router();
 
-router.get("/produto", produtoController.listarProduto);
-router.post("/produto", produtoController.criarProduto);
-//router.put("/produto/:idProduto", produtoController.atualizarProduto);
-router.delete("/produto/:idProduto", produtoController.deletarProduto);
+//routes.post('/produtos/imagens', uploadImage, produtoController.uploadArquivo);
 
+routes.post('/produto', produtoController.criarProduto);
+routes.get('/produto', produtoController.listarProduto);
 
-module.exports = {produtosRoutes: router};
+routes.post('/categoria', categoriaController.criarCategoria);
+routes.get('/categoria', categoriaController.listarCategoria);
+
+export default routes;

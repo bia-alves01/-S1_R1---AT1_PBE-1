@@ -6,10 +6,13 @@ const pool = mysql.createPool({
     user: process.env.USER,
     password: process.env.PASSWORD,
     database: process.env.DATABASE,
-    port: process.env.PORT_MYSQL,
+    port: Number(process.env.PORT_MYSQL),
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
 });
 
+console.log("DB_USER:", process.env.DB_USER);
+
+//port: process.env.PORT_MYSQL,
 export default pool;
